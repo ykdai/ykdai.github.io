@@ -1,0 +1,640 @@
+/* Supplementary page styles, layered on bulma.min.css and the project-page index.css.
+   No external fonts are loaded, so the page falls back to system fonts offline. */
+
+:root {
+  --supp-text: #363636;
+  --supp-muted: #6b6f76;
+  --supp-line: #e2e4e8;
+  --supp-band: rgb(240, 240, 240);
+  --supp-soft: #f7f8fa;
+  --supp-accent: #2f6fbd;
+  --supp-dark: #1f2329;
+  --supp-radius: 10px;
+  --supp-sans: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --supp-display: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+}
+
+body {
+  font-family: var(--supp-sans);
+  color: var(--supp-text);
+  background: #fff;
+}
+
+.title,
+.publication-title,
+.publication-authors,
+.supp-eyebrow,
+.button {
+  font-family: var(--supp-display);
+}
+
+a {
+  color: var(--supp-accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--supp-accent);
+  outline-offset: 2px;
+}
+
+/* Hero and overview, matching the project page. */
+.supp-eyebrow {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--supp-muted);
+  margin-bottom: 0.75rem;
+}
+
+.publication-authors {
+  margin-top: 1rem;
+  color: #4a4a4a;
+}
+
+.publication-links {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.supp-teaser {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.teaser .subtitle {
+  margin-top: 1.25rem;
+  color: var(--supp-text);
+}
+
+.supp-band {
+  background-color: var(--supp-band);
+}
+
+.overview-video {
+  margin-top: 1.25rem;
+}
+
+.overview-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--supp-radius);
+  background: #000;
+  box-shadow: 0 6px 24px rgba(20, 24, 31, 0.18);
+}
+
+/* The gallery of generated examples, in its own black section. */
+.gallery-video {
+  margin: 1.25rem 0 0;
+}
+
+.gallery-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1920 / 768;
+  border-radius: var(--supp-radius);
+  background: #000;
+}
+
+.gallery-video figcaption {
+  margin-top: 0.8rem;
+  text-align: center;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #c4c8ce;
+}
+
+/* Sections. */
+.supp-section {
+  border-top: 1px solid var(--supp-line);
+}
+
+.supp-section .content p,
+.supp-band .content p {
+  line-height: 1.7;
+}
+
+/* Videos. The checkerboard behind each VFX is rendered into the video itself. */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.video-card {
+  border: 1px solid var(--supp-line);
+  border-radius: var(--supp-radius);
+  overflow: hidden;
+  background: #fff;
+}
+
+.video-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #111;
+}
+
+.video-card.is-wide video {
+  aspect-ratio: 16 / 9;
+}
+
+/* The reference image beside the screen recording of the project generated from it. */
+.video-grid.is-demo {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.video-card.is-reference {
+  display: flex;
+  flex-direction: column;
+}
+
+.video-card.is-reference img {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  object-fit: contain;
+  background: #111;
+}
+
+.is-demo .video-card video {
+  aspect-ratio: 1920 / 1104;
+}
+
+/* The input clip sits centered above the row of results. */
+.video-card.is-input {
+  width: calc(50% - 0.5rem);
+  margin: 1.25rem auto 0;
+}
+
+/* One row of cards that scrolls sideways. --per-view cards fit at once, and the arrows sit at the
+   vertical center of the 16:9 videos. */
+.video-carousel {
+  --per-view: 3;
+  position: relative;
+  container-type: inline-size;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.video-strip {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.video-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.video-strip > .video-card {
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * 1rem) / var(--per-view));
+  scroll-snap-align: start;
+}
+
+.carousel-arrow {
+  position: absolute;
+  z-index: 2;
+  top: 25%;
+  top: calc((100cqw - (var(--per-view) - 1) * 1rem) / var(--per-view) * 9 / 32 - 1.25rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--supp-line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--supp-dark);
+  box-shadow: 0 2px 10px rgba(20, 24, 31, 0.18);
+  cursor: pointer;
+}
+
+.carousel-arrow svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carousel-arrow.is-prev {
+  left: 0.5rem;
+}
+
+.carousel-arrow.is-next {
+  right: 0.5rem;
+}
+
+.carousel-arrow:hover {
+  background: var(--supp-soft);
+}
+
+.carousel-arrow[hidden] {
+  display: none;
+}
+
+/* Four cards per row, with a shorter last row centered. */
+.video-grid.is-centered {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.video-grid.is-centered > .video-card {
+  flex: 0 1 calc((100% - 3rem) / 4);
+}
+
+.video-card .video-label {
+  padding: 0.7rem 0.85rem 0.85rem;
+}
+
+.video-card .video-label strong {
+  display: block;
+  font-family: var(--supp-display);
+  font-size: 1rem;
+  color: var(--supp-dark);
+}
+
+.video-card.is-ours {
+  border-color: var(--supp-accent);
+  box-shadow: 0 0 0 1px var(--supp-accent);
+}
+
+.video-card .video-label span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--supp-muted);
+}
+
+.video-card .video-label b {
+  color: var(--supp-text);
+}
+
+/* A caption row with a button centered in the space beside its text. */
+.video-label.has-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.label-action {
+  flex: 1 1 10rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* Style cards show the reference image of the case next to its title, with the prompt below. */
+.video-label.has-ref {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  grid-template-areas: 'ref title' 'text text';
+  column-gap: 0.65rem;
+}
+
+.video-label.has-ref strong {
+  grid-area: title;
+  align-self: center;
+}
+
+.video-card .video-label.has-ref span {
+  grid-area: text;
+  margin-top: 0.6rem;
+}
+
+.video-ref {
+  grid-area: ref;
+  display: block;
+  width: 3rem;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 4px;
+  background: #000;
+}
+
+.supp-toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Sections whose videos are not in this version of the page. */
+.supp-pending {
+  margin: 1.25rem 0 0.5rem;
+  border: 1px dashed #c3c8cf;
+  border-radius: var(--supp-radius);
+  background: var(--supp-soft);
+  padding: 1rem 1.15rem;
+  color: var(--supp-muted);
+  font-size: 0.92rem;
+}
+
+.supp-pending strong {
+  color: var(--supp-text);
+}
+
+/* Visual comparison: a strip of reference images picks the case shown below. The section sits on pure
+   black, like most of the videos. */
+.supp-section.is-dark {
+  background: #000;
+  border-top-color: #000;
+}
+
+.is-dark .title {
+  color: #fff;
+}
+
+.is-dark .content,
+.is-dark .compare-prompt {
+  color: #c4c8ce;
+}
+
+.is-dark .video-card {
+  background: #000;
+  border-color: #2b2e34;
+}
+
+.is-dark .video-card.is-ours {
+  border-color: var(--supp-accent);
+}
+
+.is-dark .video-card .video-label strong,
+.is-dark .compare-title {
+  color: #f2f3f5;
+}
+
+.is-dark .button {
+  background: #1a1c20;
+  border-color: #34373d;
+  color: #e6e8eb;
+}
+
+.compare-case {
+  display: grid;
+  grid-template-columns: calc((100% - 3rem) / 4) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.compare-case .compare-ref {
+  border-radius: var(--supp-radius);
+}
+
+.compare-title {
+  display: block;
+  font-family: var(--supp-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.case-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.case-thumb {
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.case-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-thumb:hover {
+  opacity: 0.85;
+}
+
+.case-thumb[aria-pressed='true'] {
+  border-color: var(--supp-accent);
+  opacity: 1;
+}
+
+.compare-prompt {
+  margin: 0.3rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.video-grid.is-compare {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.is-compare .video-card video,
+.compare-ref,
+.compare-pending {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: #000;
+}
+
+.compare-pending {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--supp-soft);
+  color: var(--supp-muted);
+  font-size: 0.85rem;
+}
+
+.video-card video[hidden],
+.compare-pending[hidden] {
+  display: none;
+}
+
+/* Pipeline statistics from Table 2 of the main paper. */
+.supp-table {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.table.supp-table th,
+.table.supp-table td {
+  vertical-align: middle;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.supp-table thead th {
+  font-family: var(--supp-display);
+  font-weight: 600;
+  color: var(--supp-dark);
+}
+
+.table.supp-table thead th:first-child,
+.table.supp-table tbody th {
+  text-align: left;
+  font-weight: 500;
+}
+
+.supp-table tr.is-ours th,
+.supp-table tr.is-ours td {
+  background: #eef4fb;
+  font-weight: 600;
+}
+
+.supp-note {
+  font-size: 0.8rem;
+  color: var(--supp-muted);
+}
+
+/* Back to top. */
+.to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: var(--supp-dark);
+  color: #fff;
+  font-family: var(--supp-display);
+  font-size: 0.85rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.to-top.is-visible {
+  opacity: 0.88;
+  pointer-events: auto;
+}
+
+.to-top:hover {
+  color: #fff;
+  opacity: 1;
+}
+
+.supp-footer {
+  padding: 2.5rem 1.5rem 3rem;
+  font-size: 0.85rem;
+  color: var(--supp-muted);
+  text-align: center;
+  border-top: 1px solid var(--supp-line);
+}
+
+@media screen and (max-width: 1023px) {
+  .video-grid.is-centered > .video-card {
+    flex-basis: calc((100% - 1rem) / 2);
+  }
+
+  .video-carousel {
+    --per-view: 2;
+  }
+
+  .video-grid.is-compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .compare-case {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .publication-title.title {
+    font-size: 2rem;
+  }
+
+  .section {
+    padding: 2.5rem 1rem;
+  }
+
+  .hero-body {
+    padding: 2.5rem 1rem;
+  }
+
+  .teaser .hero-body {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .video-carousel {
+    --per-view: 1;
+  }
+
+  .video-grid.is-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-case {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .video-card.is-input {
+    width: 100%;
+  }
+
+  .video-grid.is-demo {
+    grid-template-columns: 1fr;
+  }
+
+  .video-card.is-reference img {
+    flex: none;
+    height: auto;
+  }
+
+  .video-grid.is-centered > .video-card {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.publication-authors .author-block { display: inline-block; margin: 0 .3em; }
+/* Presentation inspired by the Inclusion Matching project page. */
+section[aria-labelledby=abstract-title] { background: #fff !important; }
+#reference-to-project, .supp-section.is-dark { background: #f5f5f5; border-color: #f5f5f5; }
+#overview.supp-band { background: #fff; }
+.supp-section { border-top: 0; }
+.is-dark .title { color: #363636; }
+.is-dark .content, .is-dark .compare-prompt, .is-dark .compare-title { color: #4a4a4a; }
+.is-dark .gallery-video figcaption { color: #626a73; }
+.publication-authors { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1rem; }
+.publication-authors .author-block { margin: 0; }
+.publication-affiliations { margin-top: .9rem; line-height: 1.6; }
+.publication-links .button { font-size: .95rem; padding-inline: 1.25em; }
+section[aria-labelledby=abstract-title] .column { max-width: 800px; }
+.teaser .hero-body { padding-top: 1.25rem; padding-bottom: 2rem; }
+.publication-affiliations { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.25rem; }

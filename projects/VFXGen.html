@@ -2,51 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="VFXGen: Procedural VFX Generation with AI Agents.">
-  <meta name="keywords" content="VFXGen, Procedural VFX, Visual Effects, AI Agents">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
   <title>Procedural VFX Generation with AI Agents</title>
-
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-        rel="stylesheet">
-  <link rel="stylesheet" href="Packages/scripts/static/css/bulma.min.css">
-  <link rel="stylesheet" href="Packages/scripts/static/css/index.css">
-
-  <style>
-    .publication-authors {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.5rem 1.25rem;
-      margin-top: 1.5rem;
-    }
-
-    .publication-affiliations {
-      margin-top: 1.5rem;
-      font-family: 'Google Sans', sans-serif;
-      line-height: 1.8;
-    }
-
-    .publication-authors sup,
-    .publication-affiliations sup {
-      margin-left: 0.15em;
-      margin-right: 0.2em;
-    }
-
-    .publication-links {
-      margin-top: 1.5rem;
-    }
-
-    @media screen and (max-width: 768px) {
-      .publication-title.title {
-        font-size: 2rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="Packages/VFXGen/static/css/bulma.min.css">
+  <link rel="stylesheet" href="Packages/VFXGen/static/css/index.css">
+  <link rel="stylesheet" href="Packages/VFXGen/static/css/supp.css">
 </head>
-<body>
-  <main>
-    <section class="hero" aria-labelledby="paper-title">
+<body id="top">
+<main>
+
+  <section class="hero" aria-labelledby="paper-title">
       <div class="hero-body">
         <div class="container is-max-desktop">
           <div class="columns is-centered">
@@ -59,25 +25,33 @@
                 <span class="author-block">Yijun Li<sup>2</sup></span>
                 <span class="author-block">Xinyu Gong<sup>2</sup></span>
                 <span class="author-block">Dong Liu<sup>2</sup></span>
-                <span class="author-block">Shangchen Zhou<sup>3</sup></span>
+                <span class="author-block">Shangchen Zhou<sup>1</sup></span>
                 <span class="author-block">Chen Change Loy<sup>1</sup></span>
               </div>
 
               <div class="is-size-5 publication-affiliations">
-                <p><sup>1</sup>Nanyang Technological University (<a href="https://www.ntu.edu.sg/">ntu.edu.sg</a>)</p>
-                <p><sup>2</sup>Adobe Systems (<a href="https://www.adobe.com/">adobe.com</a>)</p>
-                <p><sup>3</sup>Imperial College London (<a href="https://www.ic.ac.uk/">ic.ac.uk</a>)</p>
+                <p><sup>1</sup>Nanyang Technological University</p>
+                <p><sup>2</sup>Adobe</p>
               </div>
-
-              <div class="publication-links">
-              </div>
+              <nav class="publication-links" aria-label="Page sections"><a class="button is-dark is-rounded" href="#overview">Overview</a><a class="button is-dark is-rounded" href="#examples">Examples</a><a class="button is-dark is-rounded" href="#pipeline-comparison">Comparisons</a></nav>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="abstract-title" style="background-color: rgb(240, 240, 240);">
+  <section class="hero teaser" aria-label="Teaser">
+    <div class="container is-max-widescreen">
+      <div class="hero-body">
+        <a href="Packages/VFXGen/media/figures/teaser.jpg" target="_blank" rel="noopener">
+          <img class="supp-teaser" src="Packages/VFXGen/media/figures/teaser.jpg" width="2400" height="882" decoding="async"
+               alt="Left, the VFX graph of textures, 3D geometry, and the main composition. Center, the procedural VFX from several viewpoints. Right, edits by a text instruction, a color change, and a shape change.">
+        </a>
+      </div>
+    </div>
+  </section>
+
+<section class="section" aria-labelledby="abstract-title" style="background-color: rgb(240, 240, 240);">
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column is-four-fifths">
@@ -91,6 +65,299 @@
         </div>
       </div>
     </section>
-  </main>
+
+
+
+  <!-- From a reference image to an editable project -->
+  <section class="section supp-section" id="reference-to-project" aria-labelledby="reference-to-project-title">
+    <div class="container is-max-desktop">
+      <h2 id="reference-to-project-title" class="title is-3">From a Reference Image to an Editable Project</h2>
+      <div class="content">
+        <p>From this reference image, we generate an After Effects project. It opens in After Effects with a 3D structure, and every part can be edited.</p>
+      </div>
+
+      <div class="video-grid is-demo">
+        <div class="video-card is-reference">
+          <img src="Packages/VFXGen/media/demo/reference.png" width="340" height="192" decoding="async"
+               alt="Reference image of a yellow energy blast with glowing arcs and sparks">
+          <div class="video-label"><strong>Reference image</strong></div>
+        </div>
+        <div class="video-card">
+          <video data-autoplay muted loop playsinline controls preload="metadata" src="Packages/VFXGen/media/demo/project_editing.mp4"
+                 poster="Packages/VFXGen/media/demo/project_editing.jpg"
+                 aria-label="The generated project in After Effects, rotated to show its 3D structure"></video>
+          <div class="video-label has-action">
+            <div>
+              <strong>Generated project in After Effects</strong>
+              <span>Rotating the camera shows its 3D structure.</span>
+            </div>
+            <div class="label-action">
+              <a class="button is-small is-rounded is-dark" href="Packages/VFXGen/graph/comp_graph.html" target="_blank" rel="noopener">Open the project graph</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section supp-band" id="overview" aria-labelledby="overview-title">
+    <div class="container is-max-desktop">
+      <h2 id="overview-title" class="title is-3 has-text-centered">Overview</h2>
+      <div class="overview-video">
+        <video controls playsinline preload="metadata" src="Packages/VFXGen/media/overview/demo.mp4" poster="Packages/VFXGen/media/overview/demo.jpg"
+               aria-label="Demo video"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- Generated examples -->
+  <section class="section supp-section is-dark" id="examples" aria-labelledby="examples-title">
+    <div class="container is-max-desktop">
+      <h2 id="examples-title" class="title is-3 has-text-centered">Generated Examples with VFXGen</h2>
+      <figure class="gallery-video">
+        <video data-autoplay muted loop playsinline preload="metadata" src="Packages/VFXGen/media/overview/teaser.mp4"
+               poster="Packages/VFXGen/media/overview/teaser.jpg" aria-label="Gallery of ten generated VFX on a 3D grid"></video>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Pipeline comparison -->
+  <section class="section supp-section" id="pipeline-comparison" aria-labelledby="pipeline-comparison-title">
+    <div class="container is-max-desktop">
+      <h2 id="pipeline-comparison-title" class="title is-3">Pipeline Comparison</h2>
+      <div class="content">
+        <p>A water tornado generated by three pipelines that all use GPT 6 Astra without fine-tuning.</p>
+      </div>
+
+      <div class="video-grid" id="interface-videos">
+        <div class="video-card">
+          <video data-autoplay muted loop playsinline preload="metadata" src="Packages/VFXGen/media/interfaces/computer_use.mp4"
+                 aria-label="Water tornado generated by Computer Use"></video>
+          <div class="video-label">
+            <strong>Computer Use (GUI)</strong>
+            <span>A flat 2D layer that distorts from a second viewpoint.</span>
+          </div>
+        </div>
+        <div class="video-card">
+          <video data-autoplay muted loop playsinline preload="metadata" src="Packages/VFXGen/media/interfaces/higgsfield_mcp.mp4"
+                 aria-label="Water tornado generated by Codex with Higgsfield MCP"></video>
+          <div class="video-label">
+            <strong>Codex + Higgsfield MCP</strong>
+            <span>Many separate shape layers, laborious to edit.</span>
+          </div>
+        </div>
+        <div class="video-card is-ours">
+          <video data-autoplay muted loop playsinline preload="metadata" src="Packages/VFXGen/media/interfaces/our_skills.mp4"
+                 aria-label="Water tornado generated by Codex with our skills"></video>
+          <div class="video-label">
+            <strong>Codex + our skills (Ours)</strong>
+            <span>Editable procedural components.</span>
+          </div>
+        </div>
+      </div>
+      <div class="supp-toolbar">
+        <button type="button" class="button is-small is-rounded" data-restart="interface-videos">Restart together</button>
+      </div>
+
+      <div class="table-container">
+        <table class="table is-fullwidth supp-table">
+          <thead>
+            <tr>
+              <th rowspan="2">Pipeline</th>
+              <th rowspan="2">Time (min) ↓</th>
+              <th rowspan="2">MEMO (k) ↓</th>
+              <th colspan="4">Token usage (M) ↓</th>
+            </tr>
+            <tr>
+              <th>Uncached input</th>
+              <th>Cached input</th>
+              <th>Output</th>
+              <th>API-weighted</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Computer Use (GUI)</th><td>15.3</td><td>9.74</td><td>0.34</td><td>17.17</td><td>0.01</td><td>2.11</td></tr>
+            <tr><th scope="row">Codex + Higgsfield MCP</th><td>17.4</td><td>5.24</td><td>0.03</td><td>11.87</td><td>0.02</td><td>1.33</td></tr>
+            <tr class="is-ours"><th scope="row">Codex + our skills (Ours)</th><td>4.8</td><td>1.58</td><td>0.07</td><td>0.44</td><td>0.01</td><td>0.14</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="supp-note">Per-case means over 20 cases. API-weighted = uncached + 0.1 × cached + 5 × output.</p>
+    </div>
+  </section>
+
+  <!-- Visual comparison with commercial models -->
+  <section class="section supp-section is-dark" id="visual-comparison" aria-labelledby="visual-comparison-title">
+    <div class="container is-max-desktop">
+      <h2 id="visual-comparison-title" class="title is-3">Visual Comparison</h2>
+      <div class="content">
+        <p>Claude Opus 5, GPT 6 Astra, and the untuned Qwen3.8-27B run with our skills.</p>
+      </div>
+
+      <div class="case-picker" id="comparison-picker" role="group" aria-label="Cases"></div>
+      <div class="compare-case">
+        <img class="compare-ref" alt="">
+        <div>
+          <strong class="compare-title"></strong>
+          <p class="compare-prompt" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="video-grid is-compare" id="comparison-videos">
+        <div class="video-card" data-method="claude">
+          <video data-autoplay muted loop playsinline preload="metadata" aria-label="Claude Opus 5 with our skills"></video>
+          <div class="compare-pending" hidden>Pending</div>
+          <div class="video-label"><strong>Claude Opus 5 + our skills</strong></div>
+        </div>
+        <div class="video-card" data-method="gpt">
+          <video data-autoplay muted loop playsinline preload="metadata" aria-label="GPT 6 Astra with our skills"></video>
+          <div class="compare-pending" hidden>Pending</div>
+          <div class="video-label"><strong>GPT 6 Astra + our skills</strong></div>
+        </div>
+        <div class="video-card" data-method="qwen">
+          <video data-autoplay muted loop playsinline preload="metadata" aria-label="Untuned Qwen3.8-27B with our skills"></video>
+          <div class="compare-pending" hidden>Pending</div>
+          <div class="video-label"><strong>Qwen3.8-27B + our skills</strong></div>
+        </div>
+        <div class="video-card is-ours" data-method="ours">
+          <video data-autoplay muted loop playsinline preload="metadata" aria-label="Ours"></video>
+          <div class="compare-pending" hidden>Pending</div>
+          <div class="video-label"><strong>Ours</strong></div>
+        </div>
+      </div>
+      <div class="supp-toolbar">
+        <button type="button" class="button is-small is-rounded" data-restart="comparison-videos">Restart together</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Movie VFX compositing -->
+  <section class="section supp-section" id="compositing" aria-labelledby="compositing-title">
+    <div class="container is-max-desktop">
+      <h2 id="compositing-title" class="title is-3">Movie VFX Compositing</h2>
+      <div class="content">
+        <p>VFXGen also generates editable, film-quality After Effects projects for video editing.</p>
+      </div>
+
+      <div id="compositing-videos">
+        <div class="video-card is-wide is-input">
+          <video data-autoplay muted loop playsinline preload="metadata" src="Packages/VFXGen/media/compositing/input.mp4"
+                 aria-label="Input video with a foreground subject and a background"></video>
+          <div class="video-label">
+            <strong>Input video</strong>
+            <span>Foreground subject and background.</span>
+          </div>
+        </div>
+        <div class="video-carousel" data-carousel>
+          <button type="button" class="carousel-arrow is-prev" data-carousel-step="-1" aria-label="Show previous videos">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <div class="video-strip" role="region" aria-label="Compositing results" tabindex="0">
+            <div class="video-card is-wide">
+              <video data-autoplay muted loop playsinline preload="metadata" src="Packages/VFXGen/media/compositing/digital_pixels.mp4"
+                     aria-label="The subject disintegrates into glowing white pixels"></video>
+              <div class="video-label">
+                <strong>Digital pixels</strong>
+                <span>“Make the foreground subject digitally disintegrate into glowing white pixels and square blocks, from upper-right face toward lower-left body.”</span>
+              </div>
+            </div>
+            <div class="video-card is-wide">
+              <video data-autoplay muted loop playsinline preload="metadata" src="Packages/VFXGen/media/compositing/bright_particles.mp4"
+                     aria-label="The subject peels away into bright particles"></video>
+              <div class="video-label">
+                <strong>Bright particles</strong>
+                <span>“Make the foreground subject peel away into bright, fine particles.”</span>
+              </div>
+            </div>
+            <div class="video-card is-wide">
+              <video data-autoplay muted loop playsinline preload="metadata" src="Packages/VFXGen/media/compositing/dark_smoke.mp4"
+                     aria-label="The subject dissolves into dark smoke"></video>
+              <div class="video-label">
+                <strong>Dark smoke</strong>
+                <span>“Make the foreground subject gradually dissolve into dark, swirling smoke, moving from the upper-right face toward the lower-left body.”</span>
+              </div>
+            </div>
+            <div class="video-card is-wide">
+              <video data-autoplay muted loop playsinline preload="metadata" src="Packages/VFXGen/media/compositing/sudden_smoke.mp4"
+                     aria-label="The subject vanishes in a sudden burst of black smoke"></video>
+              <div class="video-label">
+                <strong>Sudden smoke</strong>
+                <span>“Make the foreground subject vanish in a sudden, full-silhouette burst of black smoke.”</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="carousel-arrow is-next" data-carousel-step="1" aria-label="Show next videos">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="supp-toolbar">
+        <button type="button" class="button is-small is-rounded" data-restart="compositing-videos">Restart together</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- More visualizations with different styles -->
+  <section class="section supp-section" id="styles" aria-labelledby="styles-title">
+    <div class="container is-max-desktop">
+      <h2 id="styles-title" class="title is-3">More Visualizations with Different Styles</h2>
+
+      <div class="video-grid is-centered" id="style-videos">
+        <div class="video-card">
+          <video data-autoplay muted loop playsinline preload="metadata" src="Packages/VFXGen/media/styles/low_poly.mp4"
+                 aria-label="Low-poly flame"></video>
+          <div class="video-label has-ref">
+            <img class="video-ref" src="Packages/VFXGen/media/benchmark/119.jpg" width="640" height="640" loading="lazy" decoding="async"
+                 alt="Reference image for the low-poly flame">
+            <strong>Low-poly flame</strong>
+            <span>A single <b>low-poly</b> campfire has bright pale-yellow and warm orange angular flame pieces with clearly faceted 3D geometry, warm color variation, and a readable geometric silhouette.</span>
+          </div>
+        </div>
+        <div class="video-card">
+          <video data-autoplay muted loop playsinline preload="metadata" src="Packages/VFXGen/media/styles/anime.mp4"
+                 aria-label="Anime flame"></video>
+          <div class="video-label has-ref">
+            <img class="video-ref" src="Packages/VFXGen/media/benchmark/001.jpg" width="640" height="426" loading="lazy" decoding="async"
+                 alt="Reference image for the anime flame">
+            <strong>Anime flame</strong>
+            <span>A stylized <b>anime</b> torch flame with yellow core, orange layered flame tongues, soft upward smoke trails, hand drawn cel shading.</span>
+          </div>
+        </div>
+        <div class="video-card">
+          <video data-autoplay muted loop playsinline preload="metadata" src="Packages/VFXGen/media/styles/magical.mp4"
+                 aria-label="Magical flame"></video>
+          <div class="video-label has-ref">
+            <img class="video-ref" src="Packages/VFXGen/media/benchmark/002.jpg" width="640" height="640" loading="lazy" decoding="async"
+                 alt="Reference image for the magical flame">
+            <strong>Magical flame</strong>
+            <span>A <b>magical</b> blue flame with cyan inner core, transparent wispy edges, glowing particles, subtle smoke drift, soft bloom falloff.</span>
+          </div>
+        </div>
+        <div class="video-card">
+          <video data-autoplay muted loop playsinline preload="metadata" src="Packages/VFXGen/media/styles/pixel_art.mp4"
+                 aria-label="Pixel-art flame"></video>
+          <div class="video-label has-ref">
+            <img class="video-ref" src="Packages/VFXGen/media/benchmark/118.jpg" width="640" height="640" loading="lazy" decoding="async"
+                 alt="Reference image for the pixel-art flame">
+            <strong>Pixel-art flame</strong>
+            <span>A <b>pixel-art</b> style and warm fire with crisp large square pixel blocks, stepped silhouette, white-hot pale-yellow core, yellow orange middle, deep orange red outer tongues, a few tiny rising square embers.</span>
+          </div>
+        </div>
+      </div>
+      <div class="supp-toolbar">
+        <button type="button" class="button is-small is-rounded" data-restart="style-videos">Restart together</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="supp-footer">
+  <p>Page style adapted from the Nerfies project page template (CC BY-SA 4.0).</p>
+</footer>
+
+<a class="to-top" href="#top">Back to top</a>
+
+<script src="Packages/VFXGen/static/js/comparison-data.js"></script>
+<script src="Packages/VFXGen/static/js/supp.js"></script>
 </body>
 </html>
