@@ -8,6 +8,15 @@
   <link rel="stylesheet" href="Packages/VFXGen/static/css/bulma.min.css">
   <link rel="stylesheet" href="Packages/VFXGen/static/css/index.css">
   <link rel="stylesheet" href="Packages/VFXGen/static/css/supp.css">
+  <style>
+    .publication-authors .author-row {
+      display: flex;
+      flex-basis: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: inherit;
+    }
+  </style>
 </head>
 <body id="top">
 <main>
@@ -20,20 +29,28 @@
               <h1 id="paper-title" class="title is-1 publication-title">Procedural VFX Generation with AI Agents</h1>
 
               <div class="is-size-5 publication-authors">
-                <span class="author-block">Yuekun Dai<sup>1</sup></span>
-                <span class="author-block">Weifeng Chen<sup>2</sup></span>
-                <span class="author-block">Yijun Li<sup>2</sup></span>
-                <span class="author-block">Xinyu Gong<sup>2</sup></span>
-                <span class="author-block">Dong Liu<sup>2</sup></span>
-                <span class="author-block">Shangchen Zhou<sup>1</sup></span>
-                <span class="author-block">Chen Change Loy<sup>1</sup></span>
+                <div class="author-row">
+                  <span class="author-block"><a href="https://ykdai.github.io/" target="_blank" rel="noopener noreferrer">Yuekun Dai</a><sup>1</sup></span>
+                  <span class="author-block"><a href="https://wfchen-umich.github.io/" target="_blank" rel="noopener noreferrer">Weifeng Chen</a><sup>2</sup></span>
+                  <span class="author-block"><a href="https://yijunmaverick.github.io/" target="_blank" rel="noopener noreferrer">Yijun Li</a><sup>2</sup></span>
+                  <span class="author-block"><a href="https://gongxinyuu.github.io/" target="_blank" rel="noopener noreferrer">Xinyu Gong</a><sup>2</sup></span>
+                </div>
+                <div class="author-row">
+                  <span class="author-block"><a href="https://www.ee.columbia.edu/~dongliu/" target="_blank" rel="noopener noreferrer">Dong Liu</a><sup>2</sup></span>
+                  <span class="author-block"><a href="https://shangchenzhou.com/" target="_blank" rel="noopener noreferrer">Shangchen Zhou</a><sup>1</sup></span>
+                  <span class="author-block"><a href="https://www.mmlab-ntu.com/person/ccloy/" target="_blank" rel="noopener noreferrer">Chen Change Loy</a><sup>1</sup></span>
+                </div>
               </div>
 
               <div class="is-size-5 publication-affiliations">
                 <p><sup>1</sup>Nanyang Technological University</p>
                 <p><sup>2</sup>Adobe</p>
               </div>
-              <nav class="publication-links" aria-label="Page sections"><a class="button is-dark is-rounded" href="#overview">Overview</a><a class="button is-dark is-rounded" href="#examples">Examples</a><a class="button is-dark is-rounded" href="#pipeline-comparison">Comparisons</a></nav>
+              <nav class="publication-links" aria-label="Project resources">
+                <a class="button is-dark is-rounded" href="https://arxiv.org/abs/2612.22765" target="_blank" rel="noopener noreferrer">Paper</a>
+                <a class="button is-dark is-rounded" href="Packages/VFXGen/media/overview/demo.mp4" target="_blank" rel="noopener noreferrer">Video</a>
+                <a class="button is-dark is-rounded" href="https://github.com/ykdai/VFXGen" target="_blank" rel="noopener noreferrer">Code</a>
+              </nav>
             </div>
           </div>
         </div>
